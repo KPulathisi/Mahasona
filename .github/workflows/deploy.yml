@@ -26,7 +26,7 @@ jobs:
       - name: Copy site files
         run: |
           mkdir _site
-          cp index.html _site/
+          cp *.html *.js _site/
 
       - uses: actions/configure-pages@v5
         with:

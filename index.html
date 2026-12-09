@@ -3,373 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Melee Arena</title>
-<meta name="claude:search" content="A simple top-down arena game where you fight waves of enemies with melee weapons: sword, axe and spear. Move with WASD or an on-screen joystick and swing to knock enemies back. Grass arena, round characters, wave and score counter. Similar to a hack-and-slash or survival arena game.">
-<style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style>
+<title>Mahasona</title>
+<meta name="claude:search" content="A first-person 3D night horror game based on the Sri Lankan legend of Mahasona, the bear-headed graveyard demon. Hold a torch and an axe, shine the light to slow him, and fight him in a village yard, a graveyard, a jungle path or a yard made from your own photos. Dark, misty, lit by torchlight.">
 <style>
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #1a1d17; font-family: system-ui, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
-  canvas { display: block; width: 100%; height: 100%; }
-  #hud { position: fixed; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; color: #f2ecd8; font-size: 15px; pointer-events: none; text-shadow: 0 1px 2px #000; }
-  #hpbar { width: 140px; height: 12px; background: #3a2a24; border-radius: 6px; overflow: hidden; margin-top: 4px; }
-  #hpfill { height: 100%; width: 100%; background: #c94a3a; transition: width .15s; }
-  #weapons { position: fixed; top: 52px; left: 10px; display: flex; gap: 6px; }
-  .wbtn { background: #2c3127cc; color: #f2ecd8; border: 2px solid #555; border-radius: 8px; padding: 6px 10px; font-size: 14px; cursor: pointer; }
-  .wbtn.active { border-color: #e8b64c; background: #4a4227cc; }
-  #overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #000a; color: #f2ecd8; text-align: center; padding: 20px; }
-  #overlay h1 { font-size: 34px; letter-spacing: 1px; }
-  #overlay p { max-width: 360px; line-height: 1.5; opacity: .9; }
-  #overlay button { font-size: 20px; padding: 12px 34px; border-radius: 10px; border: none; background: #e8b64c; color: #241c0c; font-weight: 700; cursor: pointer; }
-  #touch { display: none; }
-  .touch #touch { display: block; }
-  #stick { position: fixed; left: 24px; bottom: 24px; width: 130px; height: 130px; border-radius: 50%; background: #ffffff18; border: 2px solid #ffffff30; }
-  #knob { position: absolute; left: 40px; top: 40px; width: 50px; height: 50px; border-radius: 50%; background: #ffffff55; }
-  #atk { position: fixed; right: 28px; bottom: 34px; width: 96px; height: 96px; border-radius: 50%; background: #c94a3a99; border: 3px solid #ffffff44; color: #fff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #05060a; color: #efe6d2; font-family: "Noto Sans Sinhala", system-ui, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
+  canvas { display: block; }
+  .hide { display: none !important; }
+
+  /* HUD */
+  #hud { position: fixed; inset: 0; pointer-events: none; }
+  .bar { width: 150px; height: 10px; background: #0008; border: 1px solid #fff3; border-radius: 6px; overflow: hidden; margin-top: 3px; }
+  .bar i { display: block; height: 100%; width: 100%; transition: width .15s; }
+  #stats { position: absolute; left: 12px; top: 12px; font-size: 13px; text-shadow: 0 1px 2px #000; }
+  #stats div + div { margin-top: 8px; }
+  #hp i { background: #c8402f; }
+  #bat i { background: #f0c04a; }
+  #boss { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); text-align: center; font-size: 14px; letter-spacing: .5px; text-shadow: 0 1px 3px #000; }
+  #boss .bar { width: min(320px, 50vw); height: 12px; margin: 4px auto 0; }
+  #boss i { background: linear-gradient(90deg, #6b0f0f, #d0301e); }
+  #night { position: absolute; right: 12px; top: 12px; font-size: 14px; text-align: right; text-shadow: 0 1px 2px #000; }
+  #msg { position: absolute; top: 34%; width: 100%; text-align: center; font-size: clamp(22px, 5vw, 38px); font-weight: 700; text-shadow: 0 2px 8px #000; opacity: 0; transition: opacity .4s; }
+  #cross { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fff8; }
+  #hurt { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 40%, #a00 120%); opacity: 0; }
+
+  /* Touch controls */
+  #touch { position: fixed; inset: 0; pointer-events: none; }
+  #stick { position: absolute; left: 22px; bottom: 26px; width: 130px; height: 130px; border-radius: 50%; background: #ffffff12; border: 2px solid #ffffff2a; pointer-events: auto; }
+  #knob { position: absolute; left: 40px; top: 40px; width: 50px; height: 50px; border-radius: 50%; background: #ffffff4a; }
+  .tbtn { position: absolute; border-radius: 50%; border: 2px solid #ffffff44; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; pointer-events: auto; font-size: 14px; }
+  #tAtk { right: 24px; bottom: 34px; width: 92px; height: 92px; background: #a8301f99; }
+  #tTorch { right: 128px; bottom: 26px; width: 64px; height: 64px; background: #b8902a88; }
+
+  /* Menu */
+  #menu { position: fixed; inset: 0; overflow-y: auto; background: radial-gradient(ellipse at 50% 30%, #2a0d0b 0%, #0b0606 60%, #000 100%); display: flex; flex-direction: column; align-items: center; padding: 6vh 18px 30px; gap: 16px; text-align: center; }
+  #menu h1 { font-size: clamp(40px, 10vw, 72px); line-height: 1; color: #d8402a; letter-spacing: 3px; text-shadow: 0 0 24px #a0200f88; }
+  #menu .si { font-size: clamp(20px, 5vw, 28px); color: #e8a090; margin-top: -6px; }
+  #menu p { max-width: 520px; line-height: 1.55; font-size: 15px; color: #d8ccb6; }
+  .scenes { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; width: min(620px, 100%); }
+  .scene { padding: 14px 10px; border-radius: 10px; border: 2px solid #ffffff22; background: #ffffff0c; color: #efe6d2; font-size: 15px; cursor: pointer; min-height: 64px; }
+  .scene small { display: block; opacity: .7; font-size: 12px; margin-top: 3px; }
+  .scene.on { border-color: #e0703c; background: #e0703c22; }
+  #photoBox { width: min(620px, 100%); padding: 12px; border: 1px dashed #ffffff44; border-radius: 10px; font-size: 14px; line-height: 1.5; }
+  #photoBox input { margin-top: 8px; font-size: 14px; color: #efe6d2; max-width: 100%; }
+  #play { font-size: 22px; padding: 14px 46px; border-radius: 12px; border: none; background: #d8402a; color: #fff; font-weight: 800; cursor: pointer; letter-spacing: 1px; }
+  #help { font-size: 13px; opacity: .75; max-width: 520px; line-height: 1.6; }
+  #endBox { position: fixed; inset: 0; background: #000c; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px; }
+  #endBox h2 { font-size: 40px; color: #d8402a; }
+  #endBox button { font-size: 18px; padding: 12px 30px; border-radius: 10px; border: none; cursor: pointer; font-weight: 700; }
+  #again { background: #d8402a; color: #fff; }
+  #toMenu { background: #efe6d2; color: #222; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #000; font-size: 18px; }
 </style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
 </head>
 <body>
-<canvas id="c"></canvas>
+<div id="loading">Loading...</div>
 
-<div id="hud">
-  <div>HP<div id="hpbar"><div id="hpfill"></div></div></div>
-  <div style="text-align:right">Wave <span id="wave">1</span><br>Score <span id="score">0</span></div>
+<div id="hud" class="hide">
+  <div id="stats">
+    <div>Life<div class="bar" id="hp"><i></i></div></div>
+    <div>Torch<div class="bar" id="bat"><i></i></div></div>
+  </div>
+  <div id="boss">මහසෝනා · MAHASONA<div class="bar"><i></i></div></div>
+  <div id="night">Night 1</div>
+  <div id="cross"></div>
+  <div id="msg"></div>
+  <div id="hurt"></div>
 </div>
-<div id="weapons"></div>
 
-<div id="touch">
+<div id="touch" class="hide">
   <div id="stick"><div id="knob"></div></div>
-  <div id="atk">ATTACK</div>
+  <div class="tbtn" id="tTorch">TORCH</div>
+  <div class="tbtn" id="tAtk">AXE</div>
 </div>
 
-<div id="overlay">
-  <h1>MELEE ARENA</h1>
-  <p id="msg">Fight waves of enemies with an axe, sword or spear.<br><br>
-  Computer: WASD to move, mouse to aim, click to attack, 1 2 3 to switch weapon.<br>
-  Phone: left stick to move, ATTACK button to swing (you aim at the nearest enemy).</p>
-  <button id="start">PLAY</button>
+<div id="menu">
+  <h1>MAHASONA</h1>
+  <div class="si">මහසෝනා</div>
+  <p>Jayasena lost his head to a kick from the giant Gotaimbara. A god gave him a bear's head in a hurry and fitted it backwards. Now he wanders the night as Mahasona, looking for his own head. Tonight he came to your yard. You have a torch and an axe.</p>
+  <div class="scenes" id="scenes">
+    <button class="scene on" data-s="yard">Village yard<small>Your home at night</small></button>
+    <button class="scene" data-s="grave">Graveyard<small>Where he lives</small></button>
+    <button class="scene" data-s="jungle">Jungle path<small>Deep in the trees</small></button>
+    <button class="scene" data-s="custom">My yard<small>From your photos</small></button>
+  </div>
+  <div id="photoBox" class="hide">
+    Add one 360 panorama photo (2:1 shape), or several normal photos of your yard. They stay on your device.
+    <br><input type="file" id="photos" accept="image/*" multiple>
+    <div id="photoInfo"></div>
+  </div>
+  <button id="play">PLAY</button>
+  <div id="help">
+    Computer: click to look around, WASD to move, Shift to run, click to swing the axe, F for torch.<br>
+    Phone: left stick to move, drag the right side to look, AXE to swing, TORCH to switch the light.<br>
+    Shine your torch on him to slow him down. Hit him when he raises his arms to break his attack.
+  </div>
 </div>
 
-<script>
-// ---------- Setup ----------
-const cv = document.getElementById('c');
-const ctx = cv.getContext('2d');
-let W, H, DPR;
-function resize() {
-  DPR = window.devicePixelRatio || 1;
-  W = window.innerWidth; H = window.innerHeight;
-  cv.width = W * DPR; cv.height = H * DPR;
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-}
-window.addEventListener('resize', resize);
-resize();
+<div id="endBox" class="hide">
+  <h2 id="endTitle">YOU FELL</h2>
+  <p id="endText"></p>
+  <button id="again">Try again</button>
+  <button id="toMenu">Main menu</button>
+</div>
 
-const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-if (isTouch) document.body.classList.add('touch');
-
-const ARENA = 1400; // square world size
-
-// ---------- Weapons ----------
-// range: reach in px, arc: swing width in radians, dmg: damage per hit,
-// cd: seconds between swings, knock: push back force, dur: swing time
-const WEAPONS = [
-  { name: 'Sword', key: '1', range: 70,  arc: 1.6, dmg: 25, cd: 0.35, knock: 220, dur: 0.18, color: '#cfd6dd' },
-  { name: 'Axe',   key: '2', range: 62,  arc: 2.2, dmg: 45, cd: 0.75, knock: 420, dur: 0.28, color: '#b9875a' },
-  { name: 'Spear', key: '3', range: 115, arc: 0.5, dmg: 30, cd: 0.5,  knock: 260, dur: 0.16, color: '#d8c38a' },
-];
-
-const wbox = document.getElementById('weapons');
-WEAPONS.forEach((w, i) => {
-  const b = document.createElement('button');
-  b.className = 'wbtn'; b.textContent = (isTouch ? '' : w.key + ' ') + w.name;
-  b.addEventListener('pointerdown', e => { e.stopPropagation(); setWeapon(i); });
-  wbox.appendChild(b);
-});
-function setWeapon(i) {
-  player.weapon = i;
-  [...wbox.children].forEach((b, j) => b.classList.toggle('active', i === j));
-}
-
-// ---------- Game state ----------
-let player, enemies, particles, wave, score, running, camX, camY, waveTimer;
-
-function reset() {
-  player = { x: ARENA / 2, y: ARENA / 2, r: 18, hp: 100, speed: 230, angle: 0,
-             weapon: 0, cd: 0, swing: 0, hurt: 0 };
-  enemies = []; particles = [];
-  wave = 0; score = 0; waveTimer = 0;
-  setWeapon(0);
-  nextWave();
-}
-
-function nextWave() {
-  wave++;
-  const count = 3 + wave * 2;
-  for (let i = 0; i < count; i++) spawnEnemy();
-  document.getElementById('wave').textContent = wave;
-}
-
-function spawnEnemy() {
-  // spawn on a random edge, away from the player
-  let x, y;
-  do {
-    const side = Math.floor(Math.random() * 4);
-    const t = Math.random() * ARENA;
-    x = side === 0 ? 30 : side === 1 ? ARENA - 30 : t;
-    y = side === 2 ? 30 : side === 3 ? ARENA - 30 : t;
-  } while (Math.hypot(x - player.x, y - player.y) < 300);
-  const big = Math.random() < Math.min(0.1 + wave * 0.04, 0.4);
-  enemies.push({
-    x, y, vx: 0, vy: 0,
-    r: big ? 24 : 15,
-    hp: big ? 90 + wave * 8 : 40 + wave * 5,
-    maxhp: big ? 90 + wave * 8 : 40 + wave * 5,
-    speed: big ? 75 + wave * 3 : 110 + wave * 5,
-    dmg: big ? 18 : 9,
-    atkCd: 0, flash: 0, big,
-  });
-}
-
-// ---------- Input ----------
-const keys = {};
-let mouseX = 0, mouseY = 0, mouseDown = false;
-window.addEventListener('keydown', e => {
-  keys[e.key.toLowerCase()] = true;
-  const i = WEAPONS.findIndex(w => w.key === e.key);
-  if (i >= 0) setWeapon(i);
-});
-window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
-cv.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
-cv.addEventListener('mousedown', () => mouseDown = true);
-window.addEventListener('mouseup', () => mouseDown = false);
-
-// touch joystick
-const stick = document.getElementById('stick'), knob = document.getElementById('knob');
-let stickId = null, stickX = 0, stickY = 0, touchAtk = false;
-stick.addEventListener('pointerdown', e => { stickId = e.pointerId; stick.setPointerCapture(e.pointerId); moveStick(e); });
-stick.addEventListener('pointermove', e => { if (e.pointerId === stickId) moveStick(e); });
-const endStick = e => { if (e.pointerId === stickId) { stickId = null; stickX = stickY = 0; knob.style.left = knob.style.top = '40px'; } };
-stick.addEventListener('pointerup', endStick);
-stick.addEventListener('pointercancel', endStick);
-function moveStick(e) {
-  const r = stick.getBoundingClientRect();
-  let dx = e.clientX - (r.left + 65), dy = e.clientY - (r.top + 65);
-  const d = Math.hypot(dx, dy), max = 50;
-  if (d > max) { dx = dx / d * max; dy = dy / d * max; }
-  stickX = dx / max; stickY = dy / max;
-  knob.style.left = (40 + dx) + 'px'; knob.style.top = (40 + dy) + 'px';
-}
-const atkBtn = document.getElementById('atk');
-atkBtn.addEventListener('pointerdown', e => { e.preventDefault(); touchAtk = true; });
-atkBtn.addEventListener('pointerup', () => touchAtk = false);
-atkBtn.addEventListener('pointercancel', () => touchAtk = false);
-
-// ---------- Combat ----------
-function attack() {
-  const w = WEAPONS[player.weapon];
-  player.cd = w.cd; player.swing = w.dur;
-  for (const e of enemies) {
-    const dx = e.x - player.x, dy = e.y - player.y;
-    const dist = Math.hypot(dx, dy);
-    if (dist - e.r > w.range + player.r) continue;
-    let diff = Math.atan2(dy, dx) - player.angle;
-    diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-    if (Math.abs(diff) > w.arc / 2) continue;
-    e.hp -= w.dmg; e.flash = 0.12;
-    const k = w.knock / (e.big ? 2 : 1);
-    e.vx += dx / dist * k; e.vy += dy / dist * k;
-    burst(e.x, e.y, '#c94a3a', 6);
-  }
-}
-
-function burst(x, y, color, n) {
-  for (let i = 0; i < n; i++) {
-    const a = Math.random() * Math.PI * 2, s = 60 + Math.random() * 160;
-    particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0.4 + Math.random() * 0.3, color });
-  }
-}
-
-// ---------- Update ----------
-function update(dt) {
-  const p = player;
-
-  // movement
-  let mx = 0, my = 0;
-  if (keys['w'] || keys['arrowup']) my -= 1;
-  if (keys['s'] || keys['arrowdown']) my += 1;
-  if (keys['a'] || keys['arrowleft']) mx -= 1;
-  if (keys['d'] || keys['arrowright']) mx += 1;
-  if (stickId !== null) { mx = stickX; my = stickY; }
-  const ml = Math.hypot(mx, my);
-  if (ml > 1) { mx /= ml; my /= ml; }
-  p.x = clamp(p.x + mx * p.speed * dt, p.r, ARENA - p.r);
-  p.y = clamp(p.y + my * p.speed * dt, p.r, ARENA - p.r);
-
-  // aiming
-  if (isTouch) {
-    const t = nearestEnemy();
-    if (t && Math.hypot(t.x - p.x, t.y - p.y) < 260) p.angle = Math.atan2(t.y - p.y, t.x - p.x);
-    else if (ml > 0.2) p.angle = Math.atan2(my, mx);
-  } else {
-    p.angle = Math.atan2(mouseY + camY - p.y, mouseX + camX - p.x);
-  }
-
-  // attacking
-  p.cd -= dt; p.swing -= dt; p.hurt -= dt;
-  if ((mouseDown || touchAtk) && p.cd <= 0) attack();
-
-  // enemies
-  for (const e of enemies) {
-    const dx = p.x - e.x, dy = p.y - e.y, d = Math.hypot(dx, dy) || 1;
-    e.x += (dx / d * e.speed + e.vx) * dt;
-    e.y += (dy / d * e.speed + e.vy) * dt;
-    e.vx *= Math.pow(0.02, dt); e.vy *= Math.pow(0.02, dt);
-    e.x = clamp(e.x, e.r, ARENA - e.r); e.y = clamp(e.y, e.r, ARENA - e.r);
-    e.atkCd -= dt; e.flash -= dt;
-    if (d < e.r + p.r + 4 && e.atkCd <= 0) {
-      p.hp -= e.dmg; p.hurt = 0.2; e.atkCd = 0.9;
-      burst(p.x, p.y, '#e8b64c', 5);
-    }
-  }
-
-  // keep enemies from stacking on each other
-  for (let i = 0; i < enemies.length; i++) for (let j = i + 1; j < enemies.length; j++) {
-    const a = enemies[i], b = enemies[j];
-    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, min = a.r + b.r;
-    if (d < min) { const push = (min - d) / 2; a.x -= dx / d * push; a.y -= dy / d * push; b.x += dx / d * push; b.y += dy / d * push; }
-  }
-
-  // deaths
-  enemies = enemies.filter(e => {
-    if (e.hp > 0) return true;
-    score += e.big ? 30 : 10;
-    burst(e.x, e.y, '#7a2d24', 14);
-    return false;
-  });
-
-  // particles
-  for (const q of particles) { q.x += q.vx * dt; q.y += q.vy * dt; q.vx *= 0.9; q.vy *= 0.9; q.life -= dt; }
-  particles = particles.filter(q => q.life > 0);
-
-  // next wave after a short break
-  if (enemies.length === 0) { waveTimer += dt; if (waveTimer > 1.5) { waveTimer = 0; nextWave(); } }
-
-  // camera follows player
-  camX = p.x - W / 2; camY = p.y - H / 2;
-
-  document.getElementById('hpfill').style.width = Math.max(p.hp, 0) + '%';
-  document.getElementById('score').textContent = score;
-
-  if (p.hp <= 0) gameOver();
-}
-
-function nearestEnemy() {
-  let best = null, bd = Infinity;
-  for (const e of enemies) { const d = Math.hypot(e.x - player.x, e.y - player.y); if (d < bd) { bd = d; best = e; } }
-  return best;
-}
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-
-// ---------- Draw ----------
-function draw() {
-  ctx.fillStyle = '#1a1d17'; ctx.fillRect(0, 0, W, H);
-  ctx.save();
-  ctx.translate(-camX, -camY);
-
-  // ground with grid
-  ctx.fillStyle = '#4b5a3a'; ctx.fillRect(0, 0, ARENA, ARENA);
-  ctx.strokeStyle = '#43512f'; ctx.lineWidth = 1;
-  for (let i = 0; i <= ARENA; i += 70) {
-    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, ARENA); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(ARENA, i); ctx.stroke();
-  }
-  ctx.strokeStyle = '#2a2f22'; ctx.lineWidth = 10; ctx.strokeRect(0, 0, ARENA, ARENA);
-
-  // particles
-  for (const q of particles) { ctx.globalAlpha = Math.max(q.life * 2, 0); ctx.fillStyle = q.color; ctx.fillRect(q.x - 2, q.y - 2, 4, 4); }
-  ctx.globalAlpha = 1;
-
-  // enemies
-  for (const e of enemies) {
-    ctx.fillStyle = e.flash > 0 ? '#fff' : (e.big ? '#6d3b5c' : '#8a4a3a');
-    circle(e.x, e.y, e.r);
-    ctx.fillStyle = '#1a1010';
-    circle(e.x - e.r * 0.35, e.y - e.r * 0.2, e.r * 0.15);
-    circle(e.x + e.r * 0.35, e.y - e.r * 0.2, e.r * 0.15);
-    if (e.hp < e.maxhp) {
-      ctx.fillStyle = '#000a'; ctx.fillRect(e.x - e.r, e.y - e.r - 9, e.r * 2, 4);
-      ctx.fillStyle = '#d65a48'; ctx.fillRect(e.x - e.r, e.y - e.r - 9, e.r * 2 * (e.hp / e.maxhp), 4);
-    }
-  }
-
-  // player + weapon
-  drawPlayer();
-  ctx.restore();
-}
-
-function drawPlayer() {
-  const p = player, w = WEAPONS[p.weapon];
-  // swing angle: weapon sweeps across its arc while swinging
-  let a = p.angle;
-  if (p.swing > 0) {
-    const t = 1 - p.swing / w.dur;
-    a = w.name === 'Spear' ? p.angle : p.angle - w.arc / 2 + w.arc * t;
-    // swing trail
-    ctx.fillStyle = '#ffffff22';
-    ctx.beginPath(); ctx.moveTo(p.x, p.y);
-    ctx.arc(p.x, p.y, w.range + p.r, p.angle - w.arc / 2, p.angle + w.arc / 2); ctx.closePath(); ctx.fill();
-  }
-  const thrust = (w.name === 'Spear' && p.swing > 0) ? 20 * Math.sin((1 - p.swing / w.dur) * Math.PI) : 0;
-
-  ctx.save();
-  ctx.translate(p.x, p.y); ctx.rotate(a);
-  const len = w.range + p.r - 8 + thrust;
-  // handle
-  ctx.strokeStyle = '#6b4a2b'; ctx.lineWidth = 4; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(p.r - 6, 0); ctx.lineTo(len, 0); ctx.stroke();
-  // head
-  ctx.fillStyle = w.color;
-  if (w.name === 'Sword') {
-    ctx.fillRect(p.r + 6, -3, len - p.r - 6, 6);
-    ctx.fillStyle = '#8a6a3a'; ctx.fillRect(p.r + 4, -9, 4, 18);
-  } else if (w.name === 'Axe') {
-    ctx.beginPath(); ctx.moveTo(len - 16, -2); ctx.lineTo(len - 4, -16); ctx.lineTo(len + 4, -12);
-    ctx.lineTo(len + 4, 12); ctx.lineTo(len - 4, 16); ctx.lineTo(len - 16, 2); ctx.closePath(); ctx.fill();
-  } else {
-    ctx.beginPath(); ctx.moveTo(len + 14, 0); ctx.lineTo(len - 2, -6); ctx.lineTo(len - 2, 6); ctx.closePath(); ctx.fill();
-  }
-  ctx.restore();
-
-  ctx.fillStyle = p.hurt > 0 ? '#fff' : '#3d6fb0';
-  circle(p.x, p.y, p.r);
-  ctx.fillStyle = '#f2d2a8';
-  circle(p.x + Math.cos(p.angle) * 7, p.y + Math.sin(p.angle) * 7, 7);
-}
-
-function circle(x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
-
-// ---------- Loop ----------
-let last = 0;
-function loop(t) {
-  const dt = Math.min((t - last) / 1000, 0.05); last = t;
-  if (running) update(dt);
-  draw();
-  requestAnimationFrame(loop);
-}
-
-const overlay = document.getElementById('overlay');
-document.getElementById('start').addEventListener('click', () => {
-  reset(); running = true; overlay.style.display = 'none';
-});
-function gameOver() {
-  running = false;
-  overlay.style.display = 'flex';
-  overlay.querySelector('h1').textContent = 'YOU FELL';
-  document.getElementById('msg').innerHTML = 'You reached wave ' + wave + ' with a score of ' + score + '.';
-  document.getElementById('start').textContent = 'PLAY AGAIN';
-}
-
-reset(); camX = player.x - W / 2; camY = player.y - H / 2;
-requestAnimationFrame(loop);
-</script>
+<script type="module" src="game.js"></script>
 </body>
 </html>
