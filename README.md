@@ -13,3 +13,7 @@ A simple top-down browser game. Fight waves of enemies with melee weapons.
 
 ## Run
 Open `index.html` in a browser. No install needed.
+
+## Play online
+Every push to `main` deploys the game to GitHub Pages:
+https://kpulathisi.github.io/Mahasona/
