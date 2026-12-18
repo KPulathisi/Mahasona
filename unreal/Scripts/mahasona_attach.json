@@ -1,0 +1,90 @@
+{
+ "materials": {
+  "0": "/Game/Mahasona/Props/Materials/MI_Mahasona_Body.MI_Mahasona_Body",
+  "1": "/Game/Mahasona/Props/Materials/MI_Mahasona_Wraps.MI_Mahasona_Wraps",
+  "2": "/Game/Mahasona/Props/Materials/M_Invisible.M_Invisible",
+  "3": "/Game/Mahasona/Props/Materials/M_Invisible.M_Invisible",
+  "4": "/Game/ParagonKhaimera/Characters/Global/Mouth/Materials/MI_HumanMouth_Nasty.MI_HumanMouth_Nasty",
+  "5": "/Game/ParagonKhaimera/Characters/Heroes/Khaimera/Materials/M_Khaimera_Beast_V2_Trail.M_Khaimera_Beast_V2_Trail",
+  "6": "/Game/Mahasona/Props/Materials/MI_Mahasona_Limbs.MI_Mahasona_Limbs",
+  "7": "/Game/Mahasona/Props/Materials/MI_Mahasona_Torso.MI_Mahasona_Torso"
+ },
+ "parts": {
+  "Sarong": {
+   "socket": "pelvis",
+   "loc": [
+    9.022772911732089,
+    2.1292797289778584,
+    -4.768371590655873e-07
+   ],
+   "rot": [
+    -1.2722218725854067e-14,
+    89.7917201288033,
+    -90.0
+   ],
+   "scale": [
+    1.2548314094544957,
+    1.2548314094544957,
+    1.4716358007305859
+   ],
+   "mesh": "/Game/Mahasona/Props/SM_Sarong"
+  },
+  "Mane": {
+   "socket": "head",
+   "loc": [
+    8.890829284016553,
+    -2.504842773544344,
+    0.0
+   ],
+   "rot": [
+    -3.1805546814635168e-15,
+    91.31287075201129,
+    -90.0
+   ],
+   "scale": [
+    1.4017626339966807,
+    1.4017626339966807,
+    1.4017626339966807
+   ],
+   "mesh": "/Game/Mahasona/Props/SM_Mane"
+  },
+  "Kaduwa": {
+   "socket": "hand_r",
+   "loc": [
+    -10.652317021300469,
+    1.012071091422555,
+    6.813942766406186
+   ],
+   "rot": [
+    -11.730978368899647,
+    172.1367428767525,
+    5.768247421218368
+   ],
+   "scale": [
+    0.91391325341117,
+    0.91391325341117,
+    0.91391325341117
+   ],
+   "mesh": "/Game/Mahasona/Props/SM_Kaduwa"
+  },
+  "Bracelet": {
+   "socket": "lowerarm_r",
+   "loc": [
+    -27.53977897644047,
+    0.0007732967636355368,
+    0.024654815904810695
+   ],
+   "rot": [
+    -15.794938699171237,
+    90.01290093429515,
+    89.94669358127473
+   ],
+   "scale": [
+    1.0469061502607695,
+    1.0469061502607695,
+    1.0469061502607695
+   ],
+   "mesh": "/Game/Mahasona/Props/SM_Bracelet"
+  }
+ }
+}
