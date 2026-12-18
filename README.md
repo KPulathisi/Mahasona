@@ -7,7 +7,7 @@ Jayasena lost his head to a kick from the giant Gotaimbara, one of King Dutugemu
 ## Full version (Unreal Engine 5)
 The bigger version of the game is made in Unreal Engine 5, with a realistic night village, Mahasona with his curved sword and red sarong, burning torches and night sounds.
 
-Download it for Windows on itch.io: https://kpulathisi.itch.io/mahasona
+Its source and build scripts are in the [`unreal/`](unreal/) folder.
 
 ## Play online (web version)
 Every push to `main` deploys the game to GitHub Pages:
