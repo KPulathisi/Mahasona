@@ -4,7 +4,12 @@ A first-person 3D night game based on the Sri Lankan legend of Mahasona.
 
 Jayasena lost his head to a kick from the giant Gotaimbara, one of King Dutugemunu's warriors. A god gave him a bear's head in a hurry and fitted it backwards. Now he wanders at night as Mahasona. Tonight he came to your yard, and you only have a torch and an axe.
 
-## Play online
+## Full version (Unreal Engine 5)
+The bigger version of the game is made in Unreal Engine 5, with a realistic night village, Mahasona with his curved sword and red sarong, burning torches and night sounds.
+
+Download it for Windows on itch.io: https://kpulathisi.itch.io/mahasona
+
+## Play online (web version)
 Every push to `main` deploys the game to GitHub Pages:
 https://kpulathisi.github.io/Mahasona/
 

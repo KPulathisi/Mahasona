@@ -48,6 +48,9 @@
   #photoBox { width: min(620px, 100%); padding: 12px; border: 1px dashed #ffffff44; border-radius: 10px; font-size: 14px; line-height: 1.5; }
   #photoBox input { margin-top: 8px; font-size: 14px; color: #efe6d2; max-width: 100%; }
   #play { font-size: 22px; padding: 14px 46px; border-radius: 12px; border: none; background: #d8402a; color: #fff; font-weight: 800; cursor: pointer; letter-spacing: 1px; }
+  #fullGame { display: inline-block; padding: 10px 22px; border: 1px solid #d8402a; border-radius: 10px; color: #f0c8a0; text-decoration: none; font-size: 15px; background: #2a0d0b88; }
+  #fullGame:hover { background: #4a150f; }
+  #fullGame small { display: block; font-size: 12px; opacity: .7; margin-top: 2px; }
   #help { font-size: 13px; opacity: .75; max-width: 520px; line-height: 1.6; }
   #endBox { position: fixed; inset: 0; background: #000c; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px; }
   #endBox h2 { font-size: 40px; color: #d8402a; }
@@ -97,6 +100,7 @@
     <div id="photoInfo"></div>
   </div>
   <button id="play">PLAY</button>
+  <a id="fullGame" href="https://kpulathisi.itch.io/mahasona" target="_blank" rel="noopener">Get the full Unreal Engine 5 version on itch.io<small>Free download for Windows PC</small></a>
   <div id="help">
     Computer: click to look around, WASD to move, Shift to run, click to swing the axe, F for torch.<br>
     Phone: left stick to move, drag the right side to look, AXE to swing, TORCH to switch the light.<br>
